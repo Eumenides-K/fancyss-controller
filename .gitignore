@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+logs/
+.temp/
+.pytest_cache/
+build/
+dist/
+.idea/
+/*.spec
+docs/
+credentials.dat
+config.yaml
+

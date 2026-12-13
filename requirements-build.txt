@@ -1,0 +1,4 @@
+# 打包专用依赖（Phase 3 任务 5）：与运行时依赖一并安装
+-r requirements.txt
+# PyInstaller 钉版本：保证本地脚本 / CI / spec 三方行为一致
+pyinstaller==6.22.3
