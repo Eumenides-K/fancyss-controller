@@ -112,6 +112,15 @@ _SVG_BODIES: dict[str, str] = {
     "lock": (
         '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
     ),
+    "eye": (
+        '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>'
+        '<circle cx="12" cy="12" r="3"/>'
+    ),
+    "eye-slash": (
+        '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>'
+        '<circle cx="12" cy="12" r="3"/>'
+        '<path d="m3 3 18 18"/>'
+    ),
     "check-circle": (
         '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'
     ),

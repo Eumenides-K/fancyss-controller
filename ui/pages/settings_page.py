@@ -236,6 +236,12 @@ class SettingsPage(QWidget):
             separator.setStyleSheet(f"background:{T['card_border']};")
         # 按钮图标（主按钮白图标不随主题变化）
         self.test_button.setIcon(icons.icon("plug", T["on_surface_variant"], 16))
+        self.toggle_password_visibility_btn.setIcon(
+            icons.icon(
+                "eye-slash" if self._password_visible else "eye",
+                T["on_surface_variant"], 18,
+            )
+        )
         # 连接结果 / 状态胶囊（重放最近一次状态）
         if self._test_last is not None:
             self.set_test_result(*self._test_last)
@@ -342,6 +348,21 @@ class SettingsPage(QWidget):
         self.password_input = QLineEdit()
         self.password_input.setEchoMode(QLineEdit.EchoMode.Password)
         self.password_input.setMinimumHeight(32)
+
+        # 明文显示切换按钮
+        self._password_visible = False
+        self.toggle_password_visibility_btn = QPushButton()
+        self.toggle_password_visibility_btn.setObjectName("StandardButton")
+        self.toggle_password_visibility_btn.setFixedSize(32, 32)
+        self.toggle_password_visibility_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.toggle_password_visibility_btn.setIcon(icons.icon("eye", T["on_surface_variant"], 18))
+        self.toggle_password_visibility_btn.clicked.connect(self._toggle_password_visibility)
+
+        password_input_row = QHBoxLayout()
+        password_input_row.setSpacing(0)
+        password_input_row.addWidget(self.password_input, 1)
+        password_input_row.addWidget(self.toggle_password_visibility_btn)
+        password_layout.addLayout(password_input_row)
         self._password_placeholder_default = "输入路由器 SSH 密码…"
         self._password_placeholder_saved = "已记住密码，输入可覆盖…"
         self.password_input.setPlaceholderText(self._password_placeholder_default)
@@ -357,7 +378,6 @@ class SettingsPage(QWidget):
         remember_row.addWidget(self.remember_toggle)
 
         password_layout.addWidget(password_label)
-        password_layout.addWidget(self.password_input)
         password_layout.addLayout(remember_row)
         auth_col.addWidget(self.password_block)
         body.addLayout(auth_col)
@@ -536,6 +556,16 @@ class SettingsPage(QWidget):
         """标记本机已保存密码（启动时由主窗口注入；仅影响占位文案，不回显明文）。"""
         self.password_input.setPlaceholderText(
             self._password_placeholder_saved if remembered else self._password_placeholder_default
+        )
+
+    def _toggle_password_visibility(self) -> None:
+        """切换密码明文/密文显示。"""
+        self._password_visible = not self._password_visible
+        self.password_input.setEchoMode(
+            QLineEdit.EchoMode.Normal if self._password_visible else QLineEdit.EchoMode.Password
+        )
+        self.toggle_password_visibility_btn.setIcon(
+            icons.icon("eye-slash" if self._password_visible else "eye", T["on_surface_variant"], 18)
         )
 
     def collect(self, base: AppConfig) -> AppConfig:
